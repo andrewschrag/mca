@@ -55,15 +55,18 @@ h1,h2,h3,p{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
 .chips li{font-size:15px;padding:5px 12px;border-radius:999px;border:1.5px solid rgba(174,191,238,.6);color:var(--soft)}
 .close .card{width:min(34vw,470px)}
-.lockup .m{display:block;font-size:clamp(19px,2vw,32px);line-height:1.1;margin-bottom:.3em;white-space:nowrap;letter-spacing:-.01em;color:var(--horizon)}
-.lockup .e{display:block;font-size:clamp(30px,3.3vw,54px);white-space:nowrap;line-height:1.02;letter-spacing:-.02em;font-weight:700}
+/* the name on one line: the Alliance in the light blue, a thin rule, then Evidence in bold white */
+.lockup{display:flex;align-items:center;white-space:nowrap}
+.lockup .m,.lockup .e,.lockup .r{font-size:clamp(17px,1.9vw,27px);line-height:1.1;letter-spacing:-.015em}
+.lockup .m{color:var(--horizon)}
+.lockup .e{font-weight:700}
+.lockup .r{display:block;flex:none;width:max(1px,.06em);height:1.3em;margin:0 .5em;background:rgba(255,255,255,.45)}
 .line{margin-top:30px;font-size:clamp(20px,2.1vw,32px);line-height:1.3;color:var(--dim)}
 .line .k{transition:none}
 .line .care{font-weight:700;position:relative;display:inline-block}
 .line .care i{position:absolute;left:0;right:0;bottom:-3px;height:4px;border-radius:2px;background:var(--horizon);transform:scaleX(0);transform-origin:left center}
 .explore .card{pointer-events:auto;width:min(36vw,500px);margin-left:-24px;top:7vh;max-height:calc(100vh - 7vh - var(--foot,90px) - 14px);max-height:calc(100svh - 7vh - var(--foot,90px) - 14px);overflow-y:auto;background:rgba(19,19,89,.86);border:1px solid rgba(174,191,238,.25);border-radius:16px;padding:22px 24px 24px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.lockup.one{white-space:nowrap}
-.lockup.one .m,.lockup.one .e{display:inline;font-size:clamp(19px,2vw,30px);line-height:1.1}
+.lockup.one .m,.lockup.one .e,.lockup.one .r{font-size:clamp(17px,1.8vw,26px)}
 .explore h2{margin-top:14px;font-size:clamp(24px,2.5vw,38px)}
 .explore .hint{margin-top:10px;font-size:17px;color:var(--soft)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
@@ -89,7 +92,7 @@ footer p em{font-style:normal;color:var(--horizon)}
   .card h2{font-size:clamp(30px,6.2vw,52px)}.card .tagline{font-size:clamp(18px,3vw,24px);margin-top:10px}
   .card .real{margin-top:14px;padding-top:14px}.card .real b{font-size:clamp(18px,2.8vw,22px)}.card .real p{font-size:clamp(15px,2.3vw,18px)}.card .real p + p{display:none}
   .chips{margin-top:10px}.chips li{font-size:13px;padding:3px 10px}
-  .lockup .m{font-size:clamp(17px,4.6vw,28px)}.lockup .e{font-size:clamp(30px,6vw,50px)}.lockup.one .m,.lockup.one .e{font-size:clamp(15px,4.9vw,19px)}.line{font-size:clamp(18px,3vw,24px);margin-top:16px}
+  .lockup .m,.lockup .e,.lockup .r{font-size:clamp(15px,5.3vw,26px)}.lockup.one .m,.lockup.one .e,.lockup.one .r{font-size:clamp(14px,4.6vw,19px)}.line{font-size:clamp(18px,3vw,24px);margin-top:16px}
   .explore .card{width:auto;max-width:560px;margin:0 auto;top:38svh;max-height:calc(62svh - var(--foot,60px) - 10px);padding:14px 16px 16px}
   footer{padding:10px 16px 12px;justify-content:center;text-align:center}footer img{display:none}footer p{font-size:13.5px}
   .explore h2{font-size:20px;margin-top:6px}.explore .hint{display:none}
@@ -97,7 +100,7 @@ footer p em{font-style:normal;color:var(--horizon)}
   .detail{margin-top:12px;padding-top:12px;min-height:150px}.detail b{font-size:20px}.detail .tagline{font-size:16px}.detail p.desc{font-size:15px;margin-top:8px}.detail p.more{font-size:14.5px;margin-top:8px}
   .detail .chips{display:none}
 }
-@media (min-aspect-ratio:21/20) and (max-width:1000px){.card h2{font-size:clamp(26px,4.4vw,44px)}.card .tagline{font-size:17px}.card .real b{font-size:18px}.card .real p{font-size:15px}.lockup .m{font-size:clamp(16px,2.1vw,22px)}.lockup .e{font-size:clamp(24px,3.3vw,34px)}.line{font-size:17px}}
+@media (min-aspect-ratio:21/20) and (max-width:1000px){.card h2{font-size:clamp(26px,4.4vw,44px)}.card .tagline{font-size:17px}.card .real b{font-size:18px}.card .real p{font-size:15px}.lockup .m,.lockup .e,.lockup .r{font-size:clamp(15px,1.95vw,20px)}.line{font-size:17px}}
 @media (min-aspect-ratio:21/20) and (max-height:820px){.explore .hint{display:none}.detail .chips{display:none}.detail{min-height:0}.tabs{margin-top:14px}.tabs button{padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i{animation:none}.part{transition:none}}
 </style>
@@ -168,14 +171,14 @@ footer p em{font-style:normal;color:var(--horizon)}
     <section class="step close" data-step="close">
       <div class="card">
         <p class="eyebrow">Together</p>
-        <h2 class="lockup" style="margin-top:14px"><span class="m">Mussallem CHD Alliance:</span><span class="e">Evidence</span></h2>
+        <h2 class="lockup" style="margin-top:14px"><span class="m">Mussallem CHD Alliance</span><i class="r" aria-hidden="true"></i><span class="e">Evidence</span></h2>
         <p class="line">Turning a lifetime of data into evidence for <span class="k" data-k="0">science,</span> <span class="k" data-k="1">innovation,</span> and <span class="k care" data-k="2">care.<i></i></span></p>
       </div>
     </section>
 
     <section class="step explore" data-step="explore" id="explore">
       <div class="card">
-        <p class="lockup one"><span class="m">Mussallem CHD Alliance:</span> <span class="e">Evidence</span></p>
+        <p class="lockup one"><span class="m">Mussallem CHD Alliance</span><i class="r" aria-hidden="true"></i><span class="e">Evidence</span></p>
         <h2>Explore the station</h2>
         <p class="hint">Choose a part, here or on the station.</p>
         <div class="tabs" role="group" aria-label="Parts of the station">

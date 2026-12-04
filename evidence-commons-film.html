@@ -43,11 +43,16 @@ h1 em::before,h1 em::after{content:attr(data-w);content:attr(data-w) / "";positi
 h1 em::before{color:#b266f5;animation:sweep 1.5s ease-in-out .5s both}
 h1 em::after{color:#FF5A5F;animation:sweep 1.5s ease-in-out 1.15s both}
 @media (prefers-reduced-motion:reduce){h1 em::before,h1 em::after{animation:none}}
-.frame{position:relative;width:100%;aspect-ratio:16/9}
+.frame{position:relative;width:100%;aspect-ratio:16/9;isolation:isolate}
+/* The film's sky is a dark gradient, and video can only store about a dozen shades of it, which shows as bands. So the sky is drawn here instead: a still, finely
+   dithered copy of the same gradient sits under the film, a shade lighter, and the film is laid over it keeping whichever is lighter. Stars, station, Earth and
+   words all come from the film; the empty sky comes from this layer and has no bands. In full screen the browser shows the film alone, as before. */
+.frame .back{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none;transition:opacity .7s ease}
+.playing .frame .back{opacity:1}
 /* no frame, corners or shadow: the film's edges dissolve into the matching sky around it. The fade is four still strips of the page's own sky laid over the film's edges, so the browser never has to mask moving video. */
-.frame video{position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;opacity:0;pointer-events:none;cursor:pointer;transition:opacity .7s ease}
-.frame video:fullscreen{opacity:1;cursor:auto}
-.frame video:-webkit-full-screen{opacity:1;cursor:auto}
+.frame video{position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;opacity:0;pointer-events:none;cursor:pointer;transition:opacity .7s ease;mix-blend-mode:lighten}
+.frame video:fullscreen{opacity:1;cursor:auto;mix-blend-mode:normal}
+.frame video:-webkit-full-screen{opacity:1;cursor:auto;mix-blend-mode:normal}
 .feather{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
 .feather i{position:absolute;display:block}
 .feather .l,.feather .r{top:0;bottom:0;width:4%;background:linear-gradient(var(--deep),var(--cobalt) 72%)}
@@ -106,7 +111,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-width:700px) and (orientation:portrait){:root{--gutter:20px}.top{height:auto;padding:20px 20px 18px}.logo{height:32px;margin:0}h1{margin:22px 0 0;max-width:none;font-size:30px;line-height:1.04}.mission{margin-left:0}.band{padding:0}.band .wrap{max-width:none}.bottom{padding-top:22px}
   .feather .l,.feather .r{display:none}.feather .b{height:20%}
   .bar{left:10px;right:10px;gap:0}.bar button{width:36px;height:36px}.bar .time{font-size:12px;margin:0 4px 0 6px}.mission{font-size:15px}}
-@media (prefers-reduced-motion:reduce){.logo,h1,.frame video,.feather,.play,.bar{transition:none!important}.spin{animation-duration:2.4s}}
+@media (prefers-reduced-motion:reduce){.logo,h1,.frame video,.frame .back,.feather,.play,.bar{transition:none!important}.spin{animation-duration:2.4s}}
 </style>
 </head>
 <body>
@@ -117,6 +122,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div></div>
 <main class="band"><div class="wrap">
   <div class="frame" id="frame">
+    <canvas class="back" id="back" width="1920" height="1080" aria-hidden="true"></canvas>
     <video id="film" playsinline preload="auto" aria-describedby="about">
       <source src="evidence-commons.mp4" type="video/mp4">
     </video>
@@ -215,6 +221,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     try { var p = enter.call(film); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   });
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, function () { film.controls = fsEl() === film; }); });
+
+  // The sky under the film: the film's own gradient (its top colour down to its cobalt at 72% of the height), two shades lighter so it always wins over the film's
+  // banded sky, and dithered so its own steps cannot be seen. Drawn once at the film's design size and scaled with the frame.
+  (function () {
+    var c = document.getElementById('back'), x = c && c.getContext && c.getContext('2d'); if (!x) return;
+    var W = c.width, H = c.height, im = x.createImageData(W, H), d = im.data, p = 0, y, i, f, rg, b, v;
+    for (y = 0; y < H; y++) {
+      f = Math.min(1, (y + 0.5) / (H * 0.72)); rg = 20.6 + 11.4 * f; b = 91.9 + 55.1 * f;
+      for (i = 0; i < W; i++, p += 4) { v = (rg + Math.random()) | 0; d[p] = v; d[p + 1] = v; d[p + 2] = (b + Math.random()) | 0; d[p + 3] = 255; }
+    }
+    x.putImageData(im, 0, 0);
+  })();
 
   // If the film file is not beside the page, say so plainly instead of offering a button that does nothing.
   function gone() { frame.classList.add('nofile'); body.classList.remove('playing'); body.classList.remove('starting'); settle(); }
